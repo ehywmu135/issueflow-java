@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# Uploads (runtime file storage)
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
