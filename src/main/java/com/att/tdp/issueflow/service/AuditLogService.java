@@ -12,6 +12,15 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Append-only audit log service.
+ *
+ * Every state-changing API action (create, update, delete, restore) and every system-
+ * initiated action (auto-assign, auto-escalate) calls {@link #log} to persist an entry.
+ * The {@link #getAll} method dynamically builds a JPA Specification so any combination
+ * of entity type, entity ID, action, and actor can be filtered without a separate query
+ * per combination.
+ */
 @Service
 @RequiredArgsConstructor
 public class AuditLogService {

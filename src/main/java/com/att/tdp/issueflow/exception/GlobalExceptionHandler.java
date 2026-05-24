@@ -12,6 +12,14 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.util.stream.Collectors;
 
+/**
+ * Centralised exception-to-HTTP-response mapping for all controllers.
+ *
+ * Maps each custom exception to its canonical HTTP status code and wraps the message in
+ * a consistent {@link com.att.tdp.issueflow.dto.ErrorResponse} envelope. Also handles
+ * Bean Validation failures, optimistic-locking conflicts, oversized file uploads, and
+ * a generic catch-all for unexpected errors.
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

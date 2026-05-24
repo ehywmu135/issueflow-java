@@ -13,6 +13,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * Spring Security configuration for the stateless JWT-based API.
+ *
+ * CSRF is disabled (not needed for stateless REST). Sessions are never created.
+ * Only POST /auth/login is public; every other endpoint requires a valid JWT.
+ * The custom JwtFilter is inserted before Spring's default username/password filter.
+ */
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor

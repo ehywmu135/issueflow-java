@@ -10,6 +10,15 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistent ticket (issue) record.
+ *
+ * Tickets follow a forward-only status progression enforced by the service layer.
+ * The {@code @Version} field enables optimistic locking so concurrent edits are rejected
+ * with 409 instead of silently overwriting each other. The {@code isOverdue} flag is set
+ * by the escalation scheduler when a CRITICAL ticket's due date has passed; a manual
+ * priority update resets it to false so the escalation cycle restarts cleanly.
+ */
 @Entity
 @Table(name = "tickets")
 @Getter

@@ -15,6 +15,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/**
+ * Manages blocker relationships between tickets within the same project.
+ *
+ * Enforces three invariants before persisting a dependency: a ticket cannot block itself,
+ * both tickets must belong to the same project, and the same dependency cannot be added
+ * twice. Soft-deleted tickets are treated as non-existent (404) so orphaned dependencies
+ * cannot be created against deleted records.
+ */
 @Service
 @RequiredArgsConstructor
 public class TicketDependencyService {

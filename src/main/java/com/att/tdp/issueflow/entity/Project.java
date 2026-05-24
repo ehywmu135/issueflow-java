@@ -7,6 +7,14 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistent project record.
+ *
+ * Projects are soft-deleted ({@code isDeleted} flag) rather than removed from the
+ * database so that associated tickets and audit history are preserved. The {@code name}
+ * column has a unique constraint — enforced at the DB level and checked in the service
+ * before attempting a save to return a clean 409 instead of a constraint violation.
+ */
 @Entity
 @Table(name = "projects")
 @Getter

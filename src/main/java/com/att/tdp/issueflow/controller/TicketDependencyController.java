@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * REST controller for ticket blocker dependencies.
+ *
+ * Exposes endpoints to add and remove blocker relationships and to list all blockers
+ * for a given ticket. The service enforces same-project and no-self-block constraints.
+ */
 @RestController
 @RequestMapping("/tickets/{ticketId}/dependencies")
 @RequiredArgsConstructor

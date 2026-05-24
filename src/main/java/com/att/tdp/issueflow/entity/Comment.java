@@ -7,6 +7,14 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Comment posted on a ticket.
+ *
+ * Uses optimistic locking ({@code @Version}) to prevent concurrent edits from silently
+ * overwriting each other. @username mentions are not stored in this entity — they are
+ * derived by parsing the content string and persisted as separate
+ * {@link CommentMention} records so they can be queried independently.
+ */
 @Entity
 @Table(name = "comments")
 @Getter

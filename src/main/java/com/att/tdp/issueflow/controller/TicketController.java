@@ -15,6 +15,12 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+/**
+ * REST controller for ticket lifecycle and CSV bulk operations.
+ *
+ * Exposes CRUD endpoints under /tickets, soft-delete and restore (ADMIN),
+ * and CSV export/import for bulk ticket management within a project.
+ */
 @RestController
 @RequestMapping("/tickets")
 @RequiredArgsConstructor

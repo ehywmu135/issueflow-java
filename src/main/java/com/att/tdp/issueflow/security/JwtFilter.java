@@ -13,6 +13,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Servlet filter that runs once per request to extract and validate JWT credentials.
+ *
+ * If the Authorization header carries a valid Bearer token, the filter resolves the
+ * user ID from the token and stores it as the principal in the SecurityContext.
+ * Requests without a valid token pass through unauthenticated; Spring Security then
+ * enforces access rules (only POST /auth/login is public).
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {

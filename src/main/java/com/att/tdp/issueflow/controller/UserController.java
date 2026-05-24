@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * REST controller for user account management and mention retrieval.
+ *
+ * Exposes CRUD endpoints under /users and a paginated endpoint for retrieving all
+ * comments in which a user was @mentioned, sorted newest-first.
+ */
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor

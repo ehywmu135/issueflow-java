@@ -17,6 +17,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Business logic for user account management.
+ *
+ * Enforces unique username and email constraints, BCrypt-hashes passwords on creation,
+ * and records every mutation in the audit log. Partial updates (PATCH semantics) only
+ * apply non-null fields from the request so callers can update one field at a time.
+ */
 @Service
 @RequiredArgsConstructor
 public class UserService {

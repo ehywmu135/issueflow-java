@@ -7,6 +7,12 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+/**
+ * REST controller for file attachments on tickets.
+ *
+ * Upload validates MIME type and stores the file on disk; delete removes both the
+ * database record and the physical file. All operations reject soft-deleted tickets.
+ */
 @RestController
 @RequestMapping("/tickets/{ticketId}/attachments")
 @RequiredArgsConstructor

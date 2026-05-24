@@ -11,6 +11,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * REST controller for project management.
+ *
+ * Exposes CRUD endpoints under /projects, ADMIN-only endpoints for listing and restoring
+ * soft-deleted projects, and a workload endpoint that shows all developers sorted by
+ * their open-ticket count in a given project.
+ */
 @RestController
 @RequestMapping("/projects")
 @RequiredArgsConstructor

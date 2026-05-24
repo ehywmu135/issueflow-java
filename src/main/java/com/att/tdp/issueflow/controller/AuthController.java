@@ -16,6 +16,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * REST controller for JWT-based authentication.
+ *
+ * Handles login (returns a signed token), logout (adds the token to the in-memory deny-list
+ * so it is rejected on subsequent requests), and a /me endpoint that returns the profile
+ * of the currently authenticated user.
+ */
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor

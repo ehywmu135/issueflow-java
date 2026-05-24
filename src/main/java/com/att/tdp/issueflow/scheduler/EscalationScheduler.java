@@ -16,6 +16,15 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Background job that periodically escalates the priority of overdue tickets.
+ *
+ * Runs at the interval configured by {@code escalation.interval-ms} (default: 60 s).
+ * Each cycle finds all non-DONE, non-deleted tickets whose dueDate is in the past and
+ * promotes their priority one level. Tickets already at CRITICAL are left unchanged but
+ * marked {@code isOverdue = true}. Every escalation produces an AUTO_ESCALATE/SYSTEM
+ * entry in the audit log.
+ */
 @Component
 @RequiredArgsConstructor
 public class EscalationScheduler {

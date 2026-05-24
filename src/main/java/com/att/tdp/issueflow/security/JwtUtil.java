@@ -11,6 +11,13 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
+/**
+ * Handles JWT token generation, validation, and claim extraction.
+ *
+ * Tokens are signed with an HMAC-SHA key derived from the configured secret.
+ * The subject claim carries the user ID as a string. Token validity also checks
+ * the in-memory deny-list, so logged-out tokens are rejected even before expiry.
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtUtil {

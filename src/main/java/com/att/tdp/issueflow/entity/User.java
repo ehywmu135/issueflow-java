@@ -8,6 +8,14 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistent user account.
+ *
+ * Roles determine what actions are permitted: ADMIN can access soft-deleted records and
+ * restore them; DEVELOPER is the candidate pool for auto-assignment. The {@code createdAt}
+ * timestamp is immutable after first save and acts as the tie-breaker for auto-assignment
+ * (oldest user wins when ticket load is equal).
+ */
 @Entity
 @Table(name = "users")
 @Getter

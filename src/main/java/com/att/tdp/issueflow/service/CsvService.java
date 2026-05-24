@@ -29,6 +29,15 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Handles CSV bulk export and import of tickets for a project.
+ *
+ * Export streams all non-deleted tickets directly to the HTTP response as a downloadable
+ * file. Import reads rows one by one using Apache Commons CSV; any row that fails
+ * validation or persistence is counted as failed and its error message recorded, while
+ * processing continues to the end of the file (partial-failure tolerance). A CREATE audit
+ * entry is logged for each successfully imported ticket.
+ */
 @Service
 @RequiredArgsConstructor
 public class CsvService {

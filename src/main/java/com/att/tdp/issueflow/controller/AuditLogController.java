@@ -13,6 +13,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * REST controller exposing the audit log with optional multi-field filtering.
+ *
+ * All four filter parameters (entityType, entityId, action, actor) are optional and
+ * can be combined freely. The service builds a JPA Specification dynamically so no
+ * separate query method is needed per filter combination.
+ */
 @RestController
 @RequestMapping("/audit-logs")
 @RequiredArgsConstructor

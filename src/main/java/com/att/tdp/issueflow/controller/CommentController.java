@@ -10,6 +10,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * REST controller for comment management on tickets.
+ *
+ * All endpoints are nested under /tickets/{ticketId}/comments. The service layer verifies
+ * that the ticketId exists and is not soft-deleted, and that the commentId belongs to
+ * the given ticket before any mutation is applied.
+ */
 @RestController
 @RequestMapping("/tickets/{ticketId}/comments")
 @RequiredArgsConstructor

@@ -20,6 +20,14 @@ import java.nio.file.StandardCopyOption;
 import java.util.Set;
 import java.util.UUID;
 
+/**
+ * Manages file attachments for tickets.
+ *
+ * Uploaded files are validated against an allowed MIME-type list and stored on disk with
+ * a UUID prefix to avoid filename collisions. The absolute storage path is persisted in
+ * the database. On delete, both the database record and the physical file are removed.
+ * Operations on soft-deleted tickets are rejected with 404.
+ */
 @Service
 @RequiredArgsConstructor
 public class AttachmentService {
