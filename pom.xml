@@ -61,7 +61,8 @@
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
-			<scope>test</scope>
+			<!-- runtime: used by the "demo" profile and by the tests -->
+			<scope>runtime</scope>
 		</dependency>
 		<!-- Apache Commons CSV for ticket export/import -->
 		<dependency>

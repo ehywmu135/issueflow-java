@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IssueFlow demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <h1>IssueFlow</h1>
+    <p>A ticket management backend built with Java and Spring Boot. This page is a small client for its REST API.</p>
+    <div class="row">
+      <button class="primary" data-user="admin">Enter as Admin</button>
+      <button data-user="dana">Enter as Developer</button>
+    </div>
+    <p class="muted">No sign-up needed. The data is made up, shared between visitors, and resets every hour.</p>
+    <a href="https://github.com/ehywmu135/issueflow-java">Source code on GitHub</a>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <strong>IssueFlow</strong>
+      <label>Project <select id="project"></select></label>
+      <nav>
+        <button data-tab="board">Board</button>
+        <button data-tab="workload">Workload</button>
+        <button data-tab="audit">Audit log</button>
+        <button data-tab="deleted">Deleted</button>
+      </nav>
+      <span id="me" class="muted"></span>
+      <button id="logout">Log out</button>
+    </header>
+    <section id="view"></section>
+  </div>
+
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

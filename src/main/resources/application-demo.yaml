@@ -1,0 +1,27 @@
+# Public live demo: SPRING_PROFILES_ACTIVE=demo
+# Uses an in-memory database, so nothing visitors do is permanent.
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:demo;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driverClassName: org.h2.Driver
+  jpa:
+    database: H2
+    show-sql: false
+    hibernate:
+      ddl-auto: create-drop
+  servlet:
+    multipart:
+      max-file-size: 100KB
+      max-request-size: 120KB
+
+jwt:
+  # Random per start unless provided, so the key in the public repo is never used online
+  secret: ${JWT_SECRET:${random.uuid}${random.uuid}}
+
+demo:
+  reset-cron: "0 0 * * * *"
